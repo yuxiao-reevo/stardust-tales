@@ -1,65 +1,76 @@
-import Image from "next/image";
+import Link from 'next/link';
+import { StarryBackground } from '@/components/layout/StarryBackground';
 
-export default function Home() {
+const features = [
+  {
+    emoji: '✨',
+    title: 'Personalized Stories',
+    description: 'Each story features your child as the main character, tailored to their age and interests.',
+  },
+  {
+    emoji: '🎨',
+    title: 'Beautiful Illustrations',
+    description: 'Every page comes alive with magical illustrations that match the story mood.',
+  },
+  {
+    emoji: '🔊',
+    title: 'Read Aloud',
+    description: 'Soothing narration brings stories to life with word-by-word highlighting.',
+  },
+  {
+    emoji: '🌙',
+    title: 'Sleep-Friendly',
+    description: 'Stories are designed to calm and comfort, easing little ones into sweet dreams.',
+  },
+];
+
+export default function LandingPage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen relative">
+      <StarryBackground />
+
+      {/* Hero */}
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-4 text-center">
+        <div className="mb-6 text-7xl sm:text-8xl">🌙</div>
+        <h1 className="text-4xl sm:text-6xl font-bold text-gradient mb-4 max-w-3xl">
+          Stardust Tales
+        </h1>
+        <p className="text-lg sm:text-xl text-muted max-w-xl mb-8">
+          Magical, personalized bedtime stories crafted with AI for your little dreamers.
+        </p>
+        <div className="flex gap-4 flex-col sm:flex-row">
+          <Link
+            href="/signup"
+            className="rounded-xl bg-primary hover:bg-primary-dark text-white font-bold py-3.5 px-8 text-lg transition-colors glow"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            Start Dreaming
+          </Link>
+          <Link
+            href="/login"
+            className="rounded-xl bg-surface-light hover:bg-surface-light/80 text-foreground font-semibold py-3.5 px-8 text-lg transition-colors"
           >
-            Documentation
-          </a>
+            Sign In
+          </Link>
         </div>
-      </main>
+      </div>
+
+      {/* Features */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 pb-20 -mt-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {features.map((feature) => (
+            <div key={feature.title} className="glass rounded-2xl p-6">
+              <div className="text-4xl mb-3">{feature.emoji}</div>
+              <h3 className="text-lg font-bold mb-1">{feature.title}</h3>
+              <p className="text-sm text-muted">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="relative z-10 text-center py-8 text-sm text-muted">
+        <p>Made with love for little dreamers everywhere.</p>
+      </footer>
     </div>
   );
 }
